@@ -47,7 +47,7 @@ export default function Page(){
         <button className="w-full bg-[#5c7c5c] text-black p-3 rounded-2xl">
           continue
         </button>
-        <Link href="">view registered users</Link>
+        <Link href="" className="text-amber-300 text-5xl">view registered users</Link>
       </div>
 
     </main>
