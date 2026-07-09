@@ -4,7 +4,30 @@ import { useState } from "react"
 import Link from "next/link"
 export default function Page(){
 
-  const [mode,setmode]=useState("login")
+  const [mode,setmod]=useState("login")
+  const [username,setusername]=useState("")
+  const [password,setpassword]=useState("")
+  const [message,setmessage]=useState("")
+  const handlesubmit=
+  async()=>{
+    const endpoint=mode=="login" ? "/api/login" : "api/register"
+    const response=await fetch (endpoint,{method:"POST",
+    headers:{
+      "Conetent-Type":
+      "application/json"
+    },
+    body:JSON.stringify({
+      username,
+      password
+    })
+  })
+  const data=await response.json()
+  setmessage(data.message)
+  if (data.success){
+    setusername("")
+    setpassword("")
+  }
+  }
 
   return(
     <main className="min-h-screen bg-[#101412] flex items-center justify-center">
