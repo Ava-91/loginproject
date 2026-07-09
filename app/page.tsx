@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 export default function Page(){
 
-  const [mode,setmod]=useState("login")
+  const [mode,setmode]=useState("login")
   const [username,setusername]=useState("")
   const [password,setpassword]=useState("")
   const [message,setmessage]=useState("")
