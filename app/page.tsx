@@ -68,9 +68,8 @@ export default function Page() {
 
                 <button
                     className="w-full bg-[#5c7c5c] text-black p-3 rounded-2xl"
-                    onClick={handleSubmit}
-                >
-                    continue
+                    onClick={handleSubmit}>
+                  {mode === "login" ? "Sign In" : "Create Account"}
                 </button>
 
                 {message && (
