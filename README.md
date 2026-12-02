@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Login Project
 
-## Getting Started
+A small learning project built with **Next.js 16**, **React 19**, and the App Router. It demonstrates a simple login/register interface backed by Next.js Route Handlers and an in-memory JavaScript user array.
 
-First, run the development server:
+> **Learning prototype — not production authentication.** Passwords are stored as plain text in memory, users are lost when the server restarts, and the users endpoint returns the user collection. Do not use real credentials or deploy this as an authentication system.
+
+## What it demonstrates
+
+- A single-page interface that switches between login and registration modes
+- `POST /api/login` for matching a username and password
+- `POST /api/register` for adding a user to the in-memory collection
+- `GET /api/users` for viewing the current in-memory user list
+- A simple `/users` page linked from the main screen
+- A dark, green-accented interface styled with Tailwind CSS
+
+## Tech stack
+
+- Next.js 16 (App Router and Route Handlers)
+- React 19
+- JavaScript and TypeScript/TSX
+- Tailwind CSS 4
+
+## Requirements
+
+- Node.js compatible with the installed Next.js version
+- npm
+
+Check the [Next.js installation requirements](https://nextjs.org/docs/app/getting-started/installation) before changing Node versions.
+
+## Run locally
 
 ```bash
+git clone https://github.com/Ava-91/loginproject.git
+cd loginproject
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+If the repository checkout does not contain a lockfile, use `npm install` instead of `npm ci`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available scripts
 
-## Learn More
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/
+├── api/
+│   ├── login/route.js
+│   ├── register/route.js
+│   └── users/route.js
+├── users/page.js
+├── page.tsx
+├── layout.tsx
+└── globals.css
+data/
+└── users.js
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The API handlers currently read and write to `data/users.js`. This is intentionally simple for demonstrating request/response flow; it is not a database or persistent user store.
 
-## Deploy on Vercel
+## Important security limitations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is suitable only for local learning with disposable test data. Before building a real authentication system, replace the current demonstration storage and handlers with a properly designed authentication solution that includes:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Password hashing with a modern password-hashing algorithm
+- Persistent storage with appropriate access controls
+- Server-side input validation and safe error handling
+- Session management and secure cookie settings
+- Rate limiting and abuse protection
+- Authorization checks for user data
+- A users endpoint that never exposes passwords or private account data
+
+Never reuse a real password in this project. The current implementation is not safe for public deployment.
+
+## Development notes
+
+The repository is a small educational example, so the implementation intentionally stays compact. Keep future changes focused on making the example clearer and safer rather than presenting it as production-ready authentication.
